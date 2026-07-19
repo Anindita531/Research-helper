@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScriptSense AI - Automated Answer Script Evaluation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="#0A84FF"/>
+                        <path d="M16 8L20 12L16 16L12 12L16 8Z" fill="white"/>
+                        <path d="M16 16L20 20L16 24L12 20L16 16Z" fill="white" opacity="0.6"/>
+                    </svg>
+                    <div>
+                        <h1>ScriptSense AI</h1>
+                        <p>Automated Answer Script Evaluation System</p>
+                    </div>
+                <div class="badge">v3.0 Bulk Mode</div>
+            </div>
+        </header>
+
+        <div class="main-grid">
+            <div class="panel input-panel">
+                <div class="panel-header">
+                    <h2>Evaluation Input</h2>
+                    <span class="step">Step 1 of 2</span>
+                </div>
+
+                <form id="evalForm">
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="num">0</span>
+                            <h3>Evaluation Mode</h3>
+                        </div>
+                        <div class="mode-toggle">
+                            <label class="radio-label">
+                                <input type="radio" name="evalMode" value="single" checked>
+                                <span>Single Student</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="evalMode" value="bulk">
+                                <span>Bulk - Multiple Students</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="num">1</span>
+                            <h3>Model Answer</h3>
+                        </div>
+                        <div class="form-group">
+                            <label for="modelAnswer">Paste Model Answer Text</label>
+                            <textarea id="modelAnswer" name="modelAnswer" rows="4" placeholder="Enter the correct answer or key points..."></textarea>
+                        </div>
+                        <div class="divider"><span>OR</span></div>
+                        <div class="form-group">
+                            <label for="modelPdf">Upload Model Answer PDF</label>
+                            <div class="file-input">
+                                <input type="file" id="modelPdf" name="modelPdf" accept=".pdf">
+                                <label for="modelPdf" class="file-label">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 12.5V3.75M10 3.75L6.25 7.5M10 3.75L13.75 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M16.25 12.5V15.625C16.25 16.6605 15.4105 17.5 14.375 17.5H5.625C4.58947 17.5 3.75 16.6605 3.75 15.625V12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    <span>Choose PDF File</span>
+                                </label>
+                                <span class="file-name" id="modelPdfName">No file chosen</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="num">2</span>
+                            <h3>Student Scripts</h3>
+                        </div>
+                        <div class="form-group">
+                            <label for="scripts" id="scriptLabel">Upload Handwritten Answer Script <span class="required">*</span></label>
+                            <div class="file-input">
+                                <input type="file" id="scripts" name="scripts" accept=".pdf,.jpg,.jpeg,.png" required>
+                                <label for="scripts" class="file-label">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 12.5V3.75M10 3.75L6.25 7.5M10 3.75L13.75 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M16.25 12.5V15.625C16.25 16.6605 15.4105 17.5 14.375 17.5H5.625C4.58947 17.5 3.75 16.6605 3.75 15.625V12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    <span id="fileLabelText">Choose PDF or Image</span>
+                                </label>
+                                <span class="file-name" id="scriptsName">No file chosen</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subjectName">Subject Name <span class="required">*</span></label>
+                            <input type="text" id="subjectName" name="subjectName" placeholder="e.g. Physics, History" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="maxMarks">Maximum Marks <span class="required">*</span></label>
+                            <input type="number" id="maxMarks" name="maxMarks" value="25" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section" id="bulkOptions" style="display: none;">
+                        <div class="section-title">
+                            <span class="num">3</span>
+                            <h3>Bulk Export Options</h3>
+                        </div>
+                        <div class="form-group">
+                            <label for="excelFileName">Excel File Name</label>
+                            <input type="text" id="excelFileName" name="excelFileName" placeholder="e.g. Class_X_Section_A" value="evaluation_results">
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" id="extractBtn" class="btn btn-secondary">Extract Text Only</button>
+                        <button type="submit" class="btn btn-primary">Run Evaluation</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel results-panel">
+                <div class="panel-header">
+                    <h2>Evaluation Results</h2>
+                    <span class="step">Step 2 of 2</span>
+                </div>
+
+                <div id="loader" class="loader hidden">
+                    <div class="spinner"></div>
+                    <p id="loaderText">Processing with AI Vision Model...</p>
+                    <span id="loaderSub">This may take 20-30 seconds</span>
+                </div>
+
+                <div id="results" class="results-content hidden">
+                    <div class="bulk-results">
+                        <div class="bulk-header">
+                            <h4>Batch Evaluation Summary</h4>
+                            <button id="downloadExcelBtn" class="btn btn-secondary">Download Excel</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="bulkTable">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Roll No</th>
+                                        <th>Name</th>
+                                        <th>Marks</th>
+                                        <th>%</th>
+                                        <th>Feedback</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="singleResult" class="hidden">
+                        <div class="score-card">
+                            <div class="score-header">Final Score</div>
+                            <div class="score-value">
+                                <span id="marks">0</span>
+                                <span class="divider">/</span>
+                                <span id="maxMarksOut">10</span>
+                            </div>
+                            <div class="score-bar">
+                                <div class="score-fill" id="scoreFill"></div>
+                            </div>
+                        </div>
+
+                        <div class="tabs">
+                            <button class="tab active" data-tab="transcription">Transcription</button>
+                            <button class="tab" data-tab="breakdown">Breakdown</button>
+                            <button class="tab" data-tab="feedback">Feedback</button>
+                        </div>
+
+                        <div class="tab-content active" id="transcription">
+                            <h4>AI Extracted Text</h4>
+                            <div class="text-box" id="transcriptionOut"></div>
+                        </div>
+
+                        <div class="tab-content" id="breakdown">
+                            <h4>Question-wise Analysis</h4>
+                            <div class="table-wrapper">
+                                <table id="breakdownTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Question</th>
+                                            <th>Marks</th>
+                                            <th>Keyword</th>
+                                            <th>Semantic</th>
+                                            <th>Rubric</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="feedback">
+                            <h4>AI Generated Feedback</h4>
+                            <div class="text-box" id="feedbackOut"></div>
+                            <button id="downloadPdfBtn" class="btn btn-secondary full-width">Download PDF Report</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="placeholder" class="placeholder">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M32 8V56M8 32H56" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round"/></svg>
+                    <p>Results will appear here</p>
+                    <span>Upload files and click evaluate to begin</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

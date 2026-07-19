@@ -1,0 +1,12 @@
+flask
+flask-cors
+PyMuPDF
+groq
+reportlab
+sentence-transformers
+scikit-learn
+torch
+python-dotenv
+opencv-python
+numpy
+httpx
